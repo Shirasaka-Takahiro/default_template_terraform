@@ -19,21 +19,21 @@ EC2
 
 ■terraform
 ```
-Run docker-compose run --rm terraform-dev init
-Run docker-compose run --rm terraform-dev plan
-Run docker-compose run --rm terraform-dev apply
+docker-compose run --rm terraform-dev init
+docker-compose run --rm terraform-dev plan
+docker-compose run --rm terraform-dev apply
 ```
 
 ```
-Run docker-compose run --rm terraform-stg init
-Run docker-compose run --rm terraform-stg plan
-Run docker-compose run --rm terraform-stg apply
+docker-compose run --rm terraform-stg init
+docker-compose run --rm terraform-stg plan
+docker-compose run --rm terraform-stg apply
 ```
 
 ```
-Run docker-compose run --rm terraform-prd init
-Run docker-compose run --rm terraform-prd plan
-Run docker-compose run --rm terraform-prd apply
+docker-compose run --rm terraform-prd init
+docker-compose run --rm terraform-prd plan
+docker-compose run --rm terraform-prd apply
 ```
 <br>
 
@@ -41,10 +41,10 @@ Run docker-compose run --rm terraform-prd apply
 <br>
 ・initial set-up
 ```
-Run docker-compose run --rm terraform-prd tflint --init
+docker-compose run --rm terraform-prd tflint --init
 ```
 
 ・Execute analysis
 ```
-Run docker-compose run --rm terraform-prd tflint --recursive
+docker-compose run --rm terraform-prd tflint --recursive
 ```
