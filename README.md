@@ -2,12 +2,16 @@
 1. Create S3 for tfstate ex)example-dev-tfstate-bucket
 2. mv ./.env_default ./.env
 2. Install aws-cli in local
-3. Create aws-profile ex) aws configure --profile profile-name
+3. Create aws-profile ex) aws configure --profile [profile-name]
 
 If you use Idc, run the command below
 
 ```
 aws configure sso
+```
+
+```
+aws sso login --profile [profile-name]
 ```
 
 ■Resources
@@ -41,10 +45,10 @@ docker-compose run --rm terraform-prd apply
 <br>
 ・initial set-up
 ```
-docker-compose run --rm terraform-prd tflint --init
+docker-compose run --rm terraform-tflint --chdir=/workdir/env/[env] --init
 ```
 
 ・Execute analysis
 ```
-docker-compose run --rm terraform-prd tflint --recursive
+docker-compose run --rm terraform-tflint --chdir=/workdir/env/[env] --recursive
 ```

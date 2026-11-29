@@ -10,7 +10,7 @@ variable "general_config" {
 ##Regions
 variable "regions" {
   default = {
-    tokyo    = "ap-northeast-1"
+    tokyo = "ap-northeast-1"
   }
 }
 
@@ -118,10 +118,5 @@ variable "volume_size" {
 
 variable "key_name" {
   description = "Key pair's name"
-  type        = string
-}
-
-variable "public_key_path" {
-  description = "Public key path. For example: ~/.ssh/terraform.pub"
   type        = string
 }

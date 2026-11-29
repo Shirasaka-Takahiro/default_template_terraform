@@ -5,6 +5,6 @@ plugin "terraform" {
 
 plugin "aws" {
   enabled = true
-  version = "v0.50.0"
+  version = "v0.47.0"
   source  = "github.com/terraform-linters/tflint-ruleset-aws"
 }

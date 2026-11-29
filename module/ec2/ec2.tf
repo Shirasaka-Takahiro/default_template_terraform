@@ -22,7 +22,7 @@ resource "aws_instance" "web" {
 
 ##Elastic IP
 resource "aws_eip" "eip_ec2" {
-  vpc      = true
+  domain      = "vpc"
   count    = length(aws_instance.web)
   instance = element(aws_instance.web.*.id, count.index % 2)
 

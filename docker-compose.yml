@@ -28,7 +28,7 @@ services:
     environment:
       - AWS_PROFILE=${AWS_PRD_PROFILE}
   
-  tflint:
+  terraform-tflint:
     image: ghcr.io/terraform-linters/tflint:latest
     volumes:
       - ./:/workdir
