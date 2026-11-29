@@ -1,0 +1,35 @@
+version: "3"
+
+services:
+  terraform-dev:
+    image: hashicorp/terraform:1.10.2
+    volumes:
+      - ~/.aws:/root/.aws:rw
+      - ./:/workdir
+    working_dir: "/workdir/env/dev"
+    environment:
+      - AWS_PROFILE=${AWS_DEV_PROFILE}
+  
+  terraform-stg:
+    image: hashicorp/terraform:1.10.2
+    volumes:
+      - ~/.aws:/root/.aws:rw
+      - ./:/workdir
+    working_dir: "/workdir/env/stg"
+    environment:
+      - AWS_PROFILE=${AWS_STG_PROFILE}
+  
+  terraform-prd:
+    image: hashicorp/terraform:1.10.2
+    volumes:
+      - ~/.aws:/root/.aws:rw
+      - ./:/workdir
+    working_dir: "/workdir/env/prd"
+    environment:
+      - AWS_PROFILE=${AWS_PRD_PROFILE}
+  
+  tflint:
+    image: ghcr.io/terraform-linters/tflint:latest
+    volumes:
+      - ./:/workdir
+    working_dir: /workdir
